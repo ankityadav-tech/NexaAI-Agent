@@ -27,7 +27,7 @@ import {
     setselectConversation
 } from '../redux/conversationSlice'
 
-import { setMessages } from '../Redux/messageSlice'
+import { setMessages } from "../redux/messageSlice.js";
 import { setUserdata } from '../redux/userSlice.js'
 
 import BillingDrawer from './BillingDrawer.jsx'
