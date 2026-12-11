@@ -1,3 +1,4 @@
+
 FROM node:22-alpine
 
 WORKDIR /app
@@ -5,12 +6,12 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 
-COPY services/agent/package*.json ./agent/
-RUN cd agent && npm ci --omit=dev
+COPY services/agent/package*.json ./services/agent/
+RUN cd services/agent && npm ci --omit=dev
 
-COPY services/agent ./agent
+COPY services/agent ./services/agent
 COPY shared ./shared
 
 EXPOSE 8003
 
-CMD ["node", "agent/index.js"]
+CMD ["node", "services/agent/index.js"]
