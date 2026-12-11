@@ -15,8 +15,13 @@ const port = process.env.PORT || 8000
 
 const app = express()
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://nexa-ai-agent-puce.vercel.app"
+]
+
 app.use(cors({
-    origin: process.env.FRONTEND_URL,
+    origin: allowedOrigins,
     credentials: true
 }))
 
